@@ -3,611 +3,674 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kalkulator Ukaasyah Mujahidillah</title>
-    
-    <!-- Import Font Estetik: 'Outfit' -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
-
+    <title>Jadwal Pelajaran MAM 1 Karangasem Paciran</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --bg-color: #0f0f13;
-            --calc-bg: rgba(30, 30, 35, 0.6);
-            --text-main: #ffffff;
-            --text-secondary: #8b8b95;
-            --accent-primary: #7c4dff;
-            --accent-secondary: #00e5ff;
-            --btn-bg: rgba(255, 255, 255, 0.05);
-            --btn-hover: rgba(255, 255, 255, 0.1);
-            --btn-active: rgba(255, 255, 255, 0.2);
-            --danger: #ff5252;
-            --glass-border: 1px solid rgba(255, 255, 255, 0.08);
-            --shadow-soft: 0 20px 40px rgba(0, 0, 0, 0.4);
-        }
-
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Outfit', sans-serif;
-            user-select: none;
+            box-sizing: border-box;
         }
 
         body {
-            background-color: var(--bg-color);
-            background-image: 
-                radial-gradient(circle at 10% 20%, rgba(124, 77, 255, 0.15) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(0, 229, 255, 0.1) 0%, transparent 40%);
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            color: var(--text-main);
-        }
-
-        /* Container Utama */
-        .calculator-container {
-            position: relative;
-            width: 100%;
-            max-width: 400px;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
             padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
         }
 
-        /* Styling Nama di Atas */
-        .user-name {
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        .header {
             text-align: center;
-            font-size: 1.8rem;
-            font-weight: 600;
-            letter-spacing: 2px;
             margin-bottom: 30px;
-            text-transform: uppercase;
-            /* Efek Teks Gradasi Estetik */
-            background: linear-gradient(135deg, #ffffff 0%, #a5a5a5 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
-            animation: fadeIn 1.5s ease-out;
+            animation: fadeInDown 0.8s ease-out;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Kalkulator Body */
-        .calculator {
-            background: var(--calc-bg);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-radius: 24px;
-            border: var(--glass-border);
-            box-shadow: var(--shadow-soft);
-            padding: 25px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            transition: filter 0.3s ease;
-            width: 100%;
-        }
-
-        /* Indikator Status Online */
-        .status-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            margin-bottom: 5px;
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            background-color: #00e676;
-            border-radius: 50%;
-            box-shadow: 0 0 8px #00e676;
-            display: inline-block;
-            margin-right: 6px;
-        }
-
-        .status-dot.offline {
-            background-color: var(--danger);
-            box-shadow: 0 0 8px var(--danger);
-        }
-
-        /* Layar Tampilan */
-        .display-screen {
-            text-align: right;
-            margin-bottom: 10px;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            height: 100px;
-        }
-
-        .previous-operand {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            min-height: 1.5rem;
-            word-wrap: break-word;
-            word-break: break-all;
-        }
-
-        .current-operand {
-            color: var(--text-main);
-            font-size: 2.5rem;
-            font-weight: 300;
-            word-wrap: break-word;
-            word-break: break-all;
-            line-height: 1.1;
-        }
-
-        /* Grid Tombol */
-        .buttons-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-        }
-
-        button {
-            height: 58px;
-            border-radius: 16px;
-            border: none;
-            background: var(--btn-bg);
-            color: var(--text-main);
-            font-size: 1.2rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-
-        button:hover {
-            background: var(--btn-hover);
-            transform: translateY(-2px);
-        }
-
-        button:active {
-            background: var(--btn-active);
-            transform: translateY(0);
-        }
-
-        /* Style Khusus Tombol */
-        .span-two {
-            grid-column: span 2;
-        }
-
-        .btn-op {
-            color: var(--accent-primary);
-            font-weight: 600;
-        }
-
-        .btn-eq {
-            background: linear-gradient(135deg, var(--accent-primary), #651fff);
+        .header h1 {
             color: white;
-            font-weight: 600;
-            box-shadow: 0 4px 15px rgba(124, 77, 255, 0.4);
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
         }
 
-        .btn-eq:hover {
-            background: linear-gradient(135deg, #9e7aff, #7c4dff);
-            box-shadow: 0 6px 20px rgba(124, 77, 255, 0.6);
+        .header .subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+            font-weight: 300;
         }
 
-        .btn-clear, .btn-del {
-            color: var(--accent-secondary);
+        .info-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 10px 25px;
+            border-radius: 50px;
+            color: white;
+            font-size: 0.95rem;
+            margin-top: 15px;
+            border: 1px solid rgba(255,255,255,0.3);
         }
 
-        /* Overlay Offline (Blocking Screen) */
-        .offline-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
+        /* Legend */
+        .legend {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .legend-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .color-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+
+        /* Schedule Container */
+        .schedule-wrapper {
+            overflow-x: auto;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        table {
             width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        th {
+            padding: 18px 15px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: white;
+            text-align: center;
+            border-right: 1px solid rgba(255,255,255,0.2);
+        }
+
+        th:first-child {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            width: 120px;
+        }
+
+        th.senin { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        th.selasa { background: linear-gradient(135deg, #3498db, #2980b9); }
+        th.rabu { background: linear-gradient(135deg, #27ae60, #229954); }
+        th.kamis { background: linear-gradient(135deg, #f39c12, #d68910); }
+        th.sabtu { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+
+        td {
+            padding: 16px 12px;
+            text-align: center;
+            border-bottom: 1px solid #ecf0f1;
+            border-right: 1px solid #ecf0f1;
+            vertical-align: middle;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        td:first-child {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 0.9rem;
+        }
+
+        tr:hover td:not(:first-child) {
+            transform: scale(1.02);
+            z-index: 5;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        /* Day Columns */
+        td.senin { background: linear-gradient(135deg, #ffebee, #ffcdd2); }
+        td.selasa { background: linear-gradient(135deg, #e3f2fd, #bbdefb); }
+        td.rabu { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); }
+        td.kamis { background: linear-gradient(135deg, #fff8e1, #ffecb3); }
+        td.sabtu { background: linear-gradient(135deg, #f3e5f5, #e1bee7); }
+
+        /* Subject Card */
+        .subject-card {
+            background: white;
+            padding: 12px 10px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
             height: 100%;
-            background: rgba(15, 15, 19, 0.9);
-            backdrop-filter: blur(12px);
-            z-index: 20;
-            border-radius: 24px;
+            min-height: 90px;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 20px;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
+            gap: 6px;
         }
 
-        .offline-overlay.active {
-            opacity: 1;
-            pointer-events: all;
+        .subject-card:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
         }
 
-        .wifi-icon {
-            width: 50px;
-            height: 50px;
-            fill: var(--danger);
-            margin-bottom: 15px;
-        }
-
-        .offline-text {
-            font-size: 1.2rem;
+        .subject-name {
             font-weight: 600;
-            margin-bottom: 5px;
+            font-size: 0.95rem;
+            color: #2c3e50;
+            line-height: 1.3;
         }
 
-        .offline-sub {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
+        .teacher-name {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            font-style: italic;
         }
 
-        /* Toast Notification */
-        .toast {
-            position: fixed;
-            bottom: 30px;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            padding: 12px 24px;
-            border-radius: 50px;
-            font-size: 0.9rem;
-            border: var(--glass-border);
-            transform: translateY(100px);
-            opacity: 0;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            z-index: 100;
-        }
-        .toast.show {
-            transform: translateY(0);
-            opacity: 1;
+        .time-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin-top: 4px;
         }
 
-        @media (max-width: 400px) {
-            .calculator-container {
+        /* Break Time */
+        .break-cell {
+            background: repeating-linear-gradient(
+                45deg,
+                #ffecd2,
+                #ffecd2 10px,
+                #fcb69f 10px,
+                #fcb69f 20px
+            ) !important;
+        }
+
+        .break-content {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: 600;
+            color: #e74c3c;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .break-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Ceremony */
+        .ceremony-cell {
+            background: linear-gradient(135deg, #a29bfe, #6c5ce7) !important;
+        }
+
+        .ceremony-content {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: 600;
+            color: #6c5ce7;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            th, td {
+                padding: 12px 8px;
+                font-size: 0.85rem;
+            }
+            
+            .subject-card {
+                min-height: 80px;
+                padding: 8px 6px;
+            }
+            
+            .subject-name {
+                font-size: 0.85rem;
+            }
+            
+            .teacher-name {
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
                 padding: 10px;
             }
-            .user-name {
+            
+            .header h1 {
                 font-size: 1.4rem;
             }
-            button {
-                height: 50px;
-                font-size: 1.1rem;
+            
+            .subtitle {
+                font-size: 0.9rem;
             }
-            .current-operand {
-                font-size: 2rem;
+            
+            .legend {
+                gap: 8px;
             }
+            
+            .legend-item {
+                padding: 6px 12px;
+                font-size: 0.85rem;
+            }
+            
+            th, td {
+                padding: 10px 6px;
+                font-size: 0.75rem;
+            }
+            
+            .subject-card {
+                min-height: 70px;
+                padding: 6px 4px;
+            }
+            
+            .time-badge {
+                font-size: 0.65rem;
+                padding: 2px 6px;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        /* Current Time Highlight */
+        .current-period {
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 0 3px #ffd700, 0 0 20px #ffd700 !important;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 3px #ffd700, 0 0 20px #ffd700;
+            }
+            50% {
+                box-shadow: 0 0 0 6px #ffd700, 0 0 30px #ffd700;
+            }
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+        }
+
+        .tooltip::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2c3e50;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .tooltip:hover::after {
+            opacity: 1;
+            visibility: visible;
         }
     </style>
 </head>
 <body>
-
-    <div class="calculator-container">
-        
-        <!-- Nama di Atas -->
-        <div class="user-name">Ukaasyah Mujahidillah</div>
-
-        <!-- Overlay Offline: Muncul jika tidak ada internet -->
-        <div class="offline-overlay" id="offlineOverlay">
-            <svg class="wifi-icon" viewBox="0 0 24 24">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
-            </svg>
-            <div class="offline-text">Tidak Ada Koneksi</div>
-            <div class="offline-sub">Kalkulator hanya bisa diakses online.</div>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📚 Jadwal Pelajaran MAM 1 Karangasem Paciran</h1>
+            <p class="subtitle">Tahun Ajaran 2024/2025</p>
+            <div class="info-badge">
+                ⏰ Jam Pelajaran: 07:00 - 12:40 | 🕐 Durasi: 40 Menit/Mapel | ☕ Istirahat: 09:40 - 10:00
+            </div>
         </div>
 
-        <div class="calculator">
-            <div class="status-bar">
-                <div>
-                    <span class="status-dot" id="statusDot"></span>
-                    <span id="statusText">Online</span>
-                </div>
-                <div style="font-size: 0.75rem; opacity: 0.7;">CALCULATOR</div>
+        <!-- Legend -->
+        <div class="legend">
+            <div class="legend-item">
+                <div class="color-box" style="background: linear-gradient(135deg, #e74c3c, #c0392b);"></div>
+                <span>Senin</span>
             </div>
+            <div class="legend-item">
+                <div class="color-box" style="background: linear-gradient(135deg, #3498db, #2980b9);"></div>
+                <span>Selasa</span>
+            </div>
+            <div class="legend-item">
+                <div class="color-box" style="background: linear-gradient(135deg, #27ae60, #229954);"></div>
+                <span>Rabu</span>
+            </div>
+            <div class="legend-item">
+                <div class="color-box" style="background: linear-gradient(135deg, #f39c12, #d68910);"></div>
+                <span>Kamis</span>
+            </div>
+            <div class="legend-item">
+                <div class="color-box" style="background: linear-gradient(135deg, #9b59b6, #8e44ad);"></div>
+                <span>Sabtu</span>
+            </div>
+        </div>
 
-            <div class="display-screen">
-                <div class="previous-operand" data-previous-operand></div>
-                <div class="current-operand" data-current-operand>0</div>
-            </div>
+        <!-- Schedule Table -->
+        <div class="schedule-wrapper">
+            <table id="scheduleTable">
+                <thead>
+                    <tr>
+                        <th>Waktu</th>
+                        <th class="senin">Senin</th>
+                        <th class="selasa">Selasa</th>
+                        <th class="rabu">Rabu</th>
+                        <th class="kamis">Kamis</th>
+                        <th class="sabtu">Sabtu</th>
+                    </tr>
+                </thead>
+                <tbody id="scheduleBody">
+                    <!-- Generated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
 
-            <div class="buttons-grid">
-                <button class="btn-clear span-two" data-all-clear>AC</button>
-                <button class="btn-del" data-delete>DEL</button>
-                <button class="btn-op" data-operation>÷</button>
-                
-                <button data-number>1</button>
-                <button data-number>2</button>
-                <button data-number>3</button>
-                <button class="btn-op" data-operation>*</button>
-                
-                <button data-number>4</button>
-                <button data-number>5</button>
-                <button data-number>6</button>
-                <button class="btn-op" data-operation>+</button>
-                
-                <button data-number>7</button>
-                <button data-number>8</button>
-                <button data-number>9</button>
-                <button class="btn-op" data-operation>-</button>
-                
-                <button data-number>.</button>
-                <button data-number>0</button>
-                <button class="btn-eq span-two" data-equals>=</button>
-            </div>
+        <!-- Footer -->
+        <div class="footer">
+            <p>🏫 Madrasah Aliyah Muhammadiyah 1 Karangasem Paciran | © 2024</p>
+            <p style="margin-top: 5px; font-size: 0.8rem;">Jumat Libur | Sabtu Ada Upacara Bendera</p>
         </div>
     </div>
 
-    <!-- Toast Message -->
-    <div class="toast" id="toastMessage">Copy result</div>
-
     <script>
-        /**
-         * Logika Status Koneksi (Online/Offline Check)
-         */
-        const offlineOverlay = document.getElementById('offlineOverlay');
-        const statusDot = document.getElementById('statusDot');
-        const statusText = document.getElementById('statusText');
+        // Data Mata Pelajaran
+        const subjects = [
+            'Matematika',
+            'Bahasa Indonesia',
+            'IPA (Fisika)',
+            'IPA (Biologi)',
+            'IPS (Sejarah)',
+            'IPS (Geografi)',
+            'IPS (Ekonomi)',
+            'Bahasa Inggris',
+            'Fiqih',
+            'Aqidah Akhlak',
+            'Al-Quran Hadits',
+            'SKI (Sejarah Kebudayaan Islam)',
+            'Bahasa Arab',
+            'PKKN (Pendidikan Kewarganegaraan)',
+            'Seni Budaya',
+            'PJOK (Pendidikan Jasmani)',
+            'Prakarya',
+            'Informatika',
+            'TIK'
+        ];
 
-        function updateOnlineStatus() {
-            if (navigator.onLine) {
-                offlineOverlay.classList.remove('active');
-                statusDot.classList.remove('offline');
-                statusText.innerText = "Online";
-            } else {
-                offlineOverlay.classList.add('active');
-                statusDot.classList.add('offline');
-                statusText.innerText = "Offline";
-            }
+        // Data Guru
+        const teachers = [
+            'H. Ahmad Fauzi, S.Pd.',
+            'Ibu Siti Nurhaliza, M.Pd.',
+            'Bpk. Muhammad Rizki, S.Pd.I',
+            'Ibu Fatimah Azzahra, S.Pd',
+            'Bpk. Abdul Rahman, M.Pd',
+            'Ibu Khadijah, S.Ag',
+            'Bpk. Umar Bakri, S.Pd',
+            'Ibu Aisyah Putri, M.Si',
+            'Bpk. Hasan Basri, S.Kom',
+            'Ibu Zainab Al-Makmun, S.Pd',
+            'Bpk. Ibrahim Khalil, M.Pd.I',
+            'Ibu Maryam Hidayati, S.Pd',
+            'Bpk. Yusuf Abdullah, S.Pd',
+            'Ibu Khadijah Zahra, M.A',
+            'Bpk. Ali Akbar, S.Pd.I',
+            'Ibu Nurlaila Dewi, S.Pd',
+            'Bpk. Muhammad Ihsan, M.Pd',
+            'Ibu Siti Aminah, S.Ag'
+        ];
+
+        // Jadwal Waktu
+        const timeSlots = [
+            { period: 1, startTime: '07:00', endTime: '07:40' },
+            { period: 2, startTime: '07:40', endTime: '08:20' },
+            { period: 3, startTime: '08:20', endTime: '09:00' },
+            { period: 4, startTime: '09:00', endTime: '09:40' },
+            { period: 'break', startTime: '09:40', endTime: '10:00', isBreak: true },
+            { period: 5, startTime: '10:00', endTime: '10:40' },
+            { period: 6, startTime: '10:40', endTime: '11:20' },
+            { period: 7, startTime: '11:20', endTime: '12:00' },
+            { period: 8, startTime: '12:00', endTime: '12:40' }
+        ];
+
+        const days = ['senin', 'selasa', 'rabu', 'kamis', 'sabtu'];
+
+        // Function to get random item from array
+        function getRandomItem(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
         }
 
-        window.addEventListener('online', updateOnlineStatus);
-        window.addEventListener('offline', updateOnlineStatus);
-        updateOnlineStatus();
-
-        /**
-         * Logika Kalkulator
-         */
-        class Calculator {
-            constructor(previousOperandTextElement, currentOperandTextElement) {
-                this.previousOperandTextElement = previousOperandTextElement;
-                this.currentOperandTextElement = currentOperandTextElement;
-                this.clear();
+        // Function to shuffle array
+        function shuffleArray(arr) {
+            const shuffled = [...arr];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
             }
+            return shuffled;
+        }
 
-            clear() {
-                this.currentOperand = '0';
-                this.previousOperand = '';
-                this.operation = undefined;
-                this.shouldResetScreen = false;
-            }
-
-            delete() {
-                if (this.shouldResetScreen) return;
-                if (this.currentOperand === '0') return;
+        // Generate schedule data
+        function generateSchedule() {
+            const schedule = {};
+            
+            days.forEach(day => {
+                schedule[day] = {};
                 
-                this.currentOperand = this.currentOperand.toString().slice(0, -1);
-                if (this.currentOperand === '') this.currentOperand = '0';
-            }
-
-            appendNumber(number) {
-                if (this.shouldResetScreen) {
-                    this.currentOperand = '';
-                    this.shouldResetScreen = false;
-                }
-                
-                if (number === '.' && this.currentOperand.includes('.')) return;
-                
-                if (this.currentOperand === '0' && number !== '.') {
-                    this.currentOperand = number.toString();
-                } else {
-                    this.currentOperand = this.currentOperand.toString() + number.toString();
-                }
-            }
-
-            chooseOperation(operation) {
-                if (this.currentOperand === '') return;
-                if (this.previousOperand !== '') {
-                    this.compute();
-                }
-                this.operation = operation;
-                this.previousOperand = this.currentOperand;
-                this.shouldResetScreen = true;
-            }
-
-            compute() {
-                let computation;
-                const prev = parseFloat(this.previousOperand);
-                const current = parseFloat(this.currentOperand);
-                
-                if (isNaN(prev) || isNaN(current)) return;
-                
-                switch (this.operation) {
-                    case '+':
-                        computation = prev + current;
-                        break;
-                    case '-':
-                        computation = prev - current;
-                        break;
-                    case '*':
-                        computation = prev * current;
-                        break;
-                    case '÷':
-                        if (current === 0) {
-                            showToast("Tidak bisa membagi dengan nol!");
-                            this.currentOperand = 'Error';
-                            this.shouldResetScreen = true;
-                            this.previousOperand = '';
-                            this.operation = undefined;
-                            return;
+                if (day === 'sabtu') {
+                    // Sabtu has ceremony at 07:00-07:40
+                    schedule[day][1] = { isCeremony: true };
+                    
+                    // Generate subjects for remaining periods (periods 2-8)
+                    const shuffledSubjects = shuffleArray(subjects).slice(0, 7);
+                    const shuffledTeachers = shuffleArray(teachers);
+                    
+                    let subjectIndex = 0;
+                    for (let period = 2; period <= 8; period++) {
+                        if (!timeSlots.find(t => t.period === period)?.isBreak) {
+                            schedule[day][period] = {
+                                subject: shuffledSubjects[subjectIndex],
+                                teacher: shuffledTeachers[subjectIndex % shuffledTeachers.length]
+                            };
+                            subjectIndex++;
+                        } else {
+                            schedule[day][period] = { isBreak: true };
                         }
-                        computation = prev / current;
-                        break;
-                    default:
-                        return;
-                }
-                
-                this.currentOperand = Math.round(computation * 100000000) / 100000000;
-                this.operation = undefined;
-                this.previousOperand = '';
-                this.shouldResetScreen = true;
-            }
-
-            getDisplayNumber(number) {
-                if (number === 'Error') return number;
-                const stringNumber = number.toString();
-                const integerDigits = parseFloat(stringNumber.split('.')[0]);
-                const decimalDigits = stringNumber.split('.')[1];
-                let integerDisplay;
-                
-                if (isNaN(integerDigits)) {
-                    integerDisplay = '';
+                    }
                 } else {
-                    integerDisplay = integerDigits.toLocaleString('id-ID', { maximumFractionDigits: 0 });
+                    // Other days: normal schedule
+                    const shuffledSubjects = shuffleArray(subjects).slice(0, 7);
+                    const shuffledTeachers = shuffleArray(teachers);
+                    
+                    let subjectIndex = 0;
+                    timeSlots.forEach(slot => {
+                        if (slot.isBreak) {
+                            schedule[day][slot.period] = { isBreak: true };
+                        } else {
+                            schedule[day][slot.period] = {
+                                subject: shuffledSubjects[subjectIndex],
+                                teacher: shuffledTeachers[subjectIndex % shuffledTeachers.length]
+                            };
+                            subjectIndex++;
+                        }
+                    });
                 }
-                
-                if (decimalDigits != null) {
-                    return `${integerDisplay},${decimalDigits}`;
-                } else {
-                    return integerDisplay;
-                }
-            }
-
-            updateDisplay() {
-                this.currentOperandTextElement.innerText = this.getDisplayNumber(this.currentOperand);
-                
-                if (this.operation != null) {
-                    this.previousOperandTextElement.innerText = 
-                        `${this.getDisplayNumber(this.previousOperand)} ${this.operation}`;
-                } else {
-                    this.previousOperandTextElement.innerText = '';
-                }
-            }
-        }
-
-        // Inisialisasi DOM
-        const numberButtons = document.querySelectorAll('[data-number]');
-        const operationButtons = document.querySelectorAll('[data-operation]');
-        const equalsButton = document.querySelector('[data-equals]');
-        const deleteButton = document.querySelector('[data-delete]');
-        const allClearButton = document.querySelector('[data-all-clear]');
-        const previousOperandTextElement = document.querySelector('[data-previous-operand]');
-        const currentOperandTextElement = document.querySelector('[data-current-operand]');
-        const toast = document.getElementById('toastMessage');
-
-        const calculator = new Calculator(previousOperandTextElement, currentOperandTextElement);
-
-        // Mouse Events
-        numberButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                calculator.appendNumber(button.innerText);
-                calculator.updateDisplay();
-                animateButton(button);
             });
-        });
+            
+            return schedule;
+        }
 
-        operationButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                calculator.chooseOperation(button.innerText);
-                calculator.updateDisplay();
-                animateButton(button);
+        // Render schedule table
+        function renderSchedule() {
+            const tbody = document.getElementById('scheduleBody');
+            const scheduleData = generateSchedule();
+            
+            timeSlots.forEach(slot => {
+                const row = document.createElement('tr');
+                
+                // Time column
+                const timeCell = document.createElement('td');
+                if (slot.isBreak) {
+                    timeCell.innerHTML = `<strong>${slot.startTime} - ${slot.endTime}</strong><br><small>Istirahat</small>`;
+                } else if (slot.period === 1) {
+                    timeCell.innerHTML = `<strong>${slot.startTime} - ${slot.endTime}</strong><br><small>Jam ke-${slot.period}</small>`;
+                } else {
+                    timeCell.innerHTML = `<strong>${slot.startTime} - ${slot.endTime}</strong><br><small>Jam ke-${slot.period}</small>`;
+                }
+                row.appendChild(timeCell);
+                
+                // Day columns
+                days.forEach(day => {
+                    const cell = document.createElement('td');
+                    cell.className = day;
+                    
+                    const dayData = scheduleData[day][slot.period];
+                    
+                    if (dayData?.isCeremony) {
+                        cell.className += ' ceremony-cell';
+                        cell.innerHTML = `
+                            <div class="ceremony-content tooltip" data-tooltip="Upacara Bendera">
+                                🇮🇩<br>
+                                <strong>Upacara</strong><br>
+                                <small>Bendera</small>
+                            </div>
+                        `;
+                    } else if (dayData?.isBreak) {
+                        cell.className += ' break-cell';
+                        cell.innerHTML = `
+                            <div class="break-content">
+                                <span class="break-icon">☕</span>
+                                <strong>Istirahat</strong>
+                                <small>20 Menit</small>
+                            </div>
+                        `;
+                    } else if (dayData?.subject) {
+                        cell.innerHTML = `
+                            <div class="subject-card tooltip" data-tooltip="${dayData.teacher}">
+                                <div class="subject-name">${dayData.subject}</div>
+                                <div class="teacher-name">${dayData.teacher.split(',')[0]}</div>
+                                <span class="time-badge">${slot.startTime}-${slot.endTime}</span>
+                            </div>
+                        `;
+                    }
+                    
+                    row.appendChild(cell);
+                });
+                
+                tbody.appendChild(row);
             });
-        });
-
-        equalsButton.addEventListener('click', button => {
-            calculator.compute();
-            calculator.updateDisplay();
-            animateButton(equalsButton);
-        });
-
-        allClearButton.addEventListener('click', button => {
-            calculator.clear();
-            calculator.updateDisplay();
-            animateButton(allClearButton);
-        });
-
-        deleteButton.addEventListener('click', button => {
-            calculator.delete();
-            calculator.updateDisplay();
-            animateButton(deleteButton);
-        });
-
-        function animateButton(btn) {
-            btn.style.transform = "scale(0.95)";
-            setTimeout(() => {
-                btn.style.transform = "scale(1)";
-            }, 100);
         }
 
-        // Keyboard Events
-        document.addEventListener('keydown', (e) => {
-            if (!navigator.onLine) return;
-
-            let key = e.key;
-
-            if ((key >= 0 && key <= 9) || key === '.') {
-                calculator.appendNumber(key);
-                calculator.updateDisplay();
-                highlightButton(key);
-            }
-            if (key === '+' || key === '-') {
-                calculator.chooseOperation(key);
-                calculator.updateDisplay();
-                highlightButton(key);
-            }
-            if (key === '*') {
-                calculator.chooseOperation('*');
-                calculator.updateDisplay();
-                highlightButton('*');
-            }
-            if (key === '/') {
-                e.preventDefault();
-                calculator.chooseOperation('÷');
-                calculator.updateDisplay();
-                highlightButton('÷');
-            }
-            if (key === 'Enter' || key === '=') {
-                e.preventDefault();
-                calculator.compute();
-                calculator.updateDisplay();
-                highlightButton('=');
-            }
-            if (key === 'Backspace') {
-                calculator.delete();
-                calculator.updateDisplay();
-                highlightButton('DEL');
-            }
-            if (key === 'Escape') {
-                calculator.clear();
-                calculator.updateDisplay();
-                highlightButton('AC');
-            }
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSchedule();
+            
+            // Add current time highlight (optional feature)
+            highlightCurrentPeriod();
         });
 
-        function highlightButton(key) {
-            const buttons = Array.from(document.querySelectorAll('button'));
-            const btn = buttons.find(b => b.innerText === key);
-            if (btn) {
-                btn.style.background = 'var(--btn-active)';
-                btn.style.transform = 'translateY(2px)';
-                setTimeout(() => {
-                    btn.style.background = '';
-                    btn.style.transform = '';
-                }, 150);
+        // Highlight current period based on current time
+        function highlightCurrentPeriod() {
+            const now = new Date();
+            const currentTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            const currentDay = ['minggu', 'senin', 'selasa', 'rabu', 'kamis', 'jumat', 'sabtu'][now.getDay()];
+            
+            if (days.includes(currentDay)) {
+                timeSlots.forEach((slot, index) => {
+                    if (!slot.isBreak && currentTime >= slot.startTime && currentTime <= slot.endTime) {
+                        setTimeout(() => {
+                            const rows = document.querySelectorAll('#scheduleBody tr');
+                            if (rows[index]) {
+                                const cells = rows[index].querySelectorAll('td');
+                                const dayIndex = days.indexOf(currentDay);
+                                if (cells[dayIndex + 1]) {
+                                    const card = cells[dayIndex + 1].querySelector('.subject-card');
+                                    if (card) {
+                                        card.classList.add('current-period');
+                                    }
+                                }
+                            }
+                        }, 100);
+                    }
+                });
             }
         }
 
-        function showToast(message) {
-            toast.innerText = message;
-            toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3000);
-        }
-
+        // Refresh highlight every minute
+        setInterval(highlightCurrentPeriod, 60000);
     </script>
 </body>
 </html>
